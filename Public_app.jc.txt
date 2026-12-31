@@ -1,0 +1,47 @@
+const scriptFile = document.getElementById("scriptFile");
+const scriptEditor = document.getElementById("scriptEditor");
+const createBtn = document.getElementById("createBtn");
+const rawResult = document.getElementById("rawResult");
+
+const obfEditor = document.getElementById("obfEditor");
+const provider = document.getElementById("provider");
+const obfBtn = document.getElementById("obfBtn");
+const obfOutput = document.getElementById("obfOutput");
+const botResult = document.getElementById("botResult");
+
+scriptFile.addEventListener("change", async () => {
+  const file = scriptFile.files?.[0];
+  if (!file) return;
+  scriptEditor.value = await file.text();
+});
+
+createBtn.addEventListener("click", async () => {
+  const form = new FormData();
+  if (scriptFile.files?.[0]) form.append("scriptFile", scriptFile.files[0]);
+  form.append("code", scriptEditor.value);
+
+  const res = await fetch("/api/create-script", { method: "POST", body: form });
+  const data = await res.json();
+  if (!res.ok) return (rawResult.textContent = data.error || "حدث خطأ");
+
+  rawResult.innerHTML = `رابط التشغيل: <a href="${data.rawUrl}" target="_blank">${data.rawUrl}</a>`;
+});
+
+obfBtn.addEventListener("click", async () => {
+  const res = await fetch("/api/obfuscate", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      code: obfEditor.value,
+      provider: provider.value
+    })
+  });
+  const data = await res.json();
+  if (!res.ok) return (botResult.textContent = data.error || "فشل التشفير");
+
+  obfOutput.textContent = data.obfuscated;
+  const botText = data.botResult.uploaded
+    ? `تم الرفع: ${data.botResult.url}`
+    : `لم يُرفع للبوت (${data.botResult.reason}) — الملف محفوظ هنا: ${data.downloadUrl}`;
+  botResult.innerHTML = `<a href="${data.downloadUrl}" download>تحميل الملف المشفر</a> | ${botText}`;
+});
