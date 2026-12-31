@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Script.lua.obfuscator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="top">
+      <h1>Script.lua.obfuscator</h1>
+      <p>ارفع ملف سكربت أو اكتب كودك، ولّد رابط تشغيل، أو شفّر الكود وأرسله عبر البوت.</p>
+    </header>
+
+    <section class="card">
+      <h2>1. محرر السكربت والملف</h2>
+      <input type="file" id="scriptFile" accept=".lua,.txt" />
+      <textarea id="scriptEditor" placeholder="-- اكتب أو الصق كود السكربت هنا..."></textarea>
+      <div class="actions">
+        <button id="createBtn" class="btn-white" type="button">إنشاء السكربت</button>
+      </div>
+      <div id="rawResult" class="result"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. محرر التشفير والبوت</h2>
+      <textarea id="obfEditor" placeholder="-- ضع الكود المراد تشفيره هنا..."></textarea>
+      <div class="row">
+        <select id="provider">
+          <option value="pastefy">بوت Pastefy (pastefy.app)</option>
+          <option value="pastebin">بوت Pastebin (pastebin.com)</option>
+        </select>
+        <button id="obfBtn" class="btn-dark" type="button">تشفير وحفظ ملف + إرسال للبوت</button>
+      </div>
+      <pre id="obfOutput" class="output"></pre>
+      <div id="botResult" class="result"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
